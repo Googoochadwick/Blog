@@ -1,10 +1,8 @@
 import { getCollection } from "astro:content";
 
-const isProduction = import.meta.env.MODE === "production";
-
 export const publishedPosts = await getCollection(
   "post",
-  (post) => !isProduction || !post.data.isDraft,
+  (post) => !post.data.isDraft,
 );
 
 export const dateSortedPublishedPosts = [...publishedPosts].sort(

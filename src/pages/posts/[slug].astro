@@ -7,12 +7,10 @@ import { contentSlug } from '@/utils/slug';
 import { render } from 'astro:content';
 
 export function getStaticPaths() {
-	return posts
-		.filter((post) => !post.data.isDraft)
-		.map((post) => ({
-			params: { slug: contentSlug(post.id) },
-			props: { post },
-		}));
+	return posts.map((post) => ({
+		params: { slug: contentSlug(post.id) },
+		props: { post },
+	}));
 }
 
 const { post } = Astro.props;
