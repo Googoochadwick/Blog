@@ -1,0 +1,28 @@
+---
+import Giscus from '@/components/Giscus.astro';
+import Mermaid from '@/components/Mermaid.astro';
+import NoteFeed from '@/components/NoteFeed.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { sortedNotes } from '@/utils/notes';
+import { contentSlug } from '@/utils/slug';
+import { render } from 'astro:content';
+
+export function getStaticPaths() {
+	return sortedNotes.map((note) => ({
+		params: { slug: contentSlug(note.id) },
+		props: { note },
+	}));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout title={note.data.headline} description={note.data.headline} type="article">
+	<main class="px-4 pt-6 pb-12">
+		<NoteFeed notes={sortedNotes} currentSlug={note.id}>
+			<Content components={{ Mermaid }} />
+		</NoteFeed>
+		<Giscus />
+	</main>
+</BaseLayout>

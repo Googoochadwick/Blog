@@ -7,3 +7,7 @@ export const slugify = (value: string): string =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+
+/** Turn a content id such as `en/foo/index` into its public `foo` slug. */
+export const contentSlug = (id: string): string =>
+  id.includes("/") ? id.slice(id.indexOf("/") + 1) : id;

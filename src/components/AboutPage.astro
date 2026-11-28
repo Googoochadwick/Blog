@@ -1,7 +1,5 @@
 ---
 import { getEntry } from 'astro:content';
-import { type LanguageKey } from '@/i18n/ui';
-import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils';
 import { withBase } from '@/utils/base';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Giscus from '@/components/Giscus.astro';
@@ -9,8 +7,6 @@ import Giscus from '@/components/Giscus.astro';
 const config = await getEntry('config', 'site');
 if (!config) throw new Error('Missing "site" entry in the config collection.');
 
-const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
 const { brand } = config.data;
 
 const skills = [
@@ -65,16 +61,12 @@ const achievements = [
 	{ title: 'First Runner-up', detail: 'Connect SRM Hackathon' },
 ];
 
-const copy: Record<LanguageKey, { kicker: string; title: string; description: string; intro: string }> = {
-	en: {
-		kicker: 'About Me / 01',
-		title: 'Hello There!',
-		description: 'I’m Arush Anand Singh, a computer science student at SRM IST Ghaziabad who likes understanding systems and building across software, hardware and infrastructure.',
-		intro: 'I’m Arush Anand Singh, a Computer Science student at SRM IST Ghaziabad. I build across software, hardware and infrastructure—with Python, C++, machine learning and Linux.',
-	},
+const content = {
+	kicker: 'About Me / 01',
+	title: 'Hello There!',
+	description: 'I’m Arush Anand Singh, a computer science student at SRM IST Ghaziabad who likes understanding systems and building across software, hardware and infrastructure.',
+	intro: 'I’m Arush Anand Singh, a Computer Science student at SRM IST Ghaziabad. I build across software, hardware and infrastructure—with Python, C++, machine learning and Linux.',
 };
-
-const content = copy[lang];
 const logo = (path: string) => withBase(path);
 ---
 
@@ -130,7 +122,7 @@ const logo = (path: string) => withBase(path);
 				<article class="border-t border-line pt-4">
 					<h2 class="text-xl">Writing</h2>
 					<p class="mt-4 leading-relaxed text-muted">Notes on software, AI/ML experiments, Linux and self-hosting, hardware tinkering and design.</p>
-					<p class="mt-4"><a class="label text-ink" href={`${translatePath('/posts')}/`}>Read the posts <span aria-hidden="true">↗</span></a></p>
+					<p class="mt-4"><a class="label text-ink" href={withBase('/posts/')}>Read the posts <span aria-hidden="true">↗</span></a></p>
 				</article>
 			</section>
 		</div>

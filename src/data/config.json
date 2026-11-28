@@ -32,18 +32,9 @@
       ]
     },
     "navigation": [
-      {
-        "translationKey": "nav.about",
-        "url": "/about"
-      },
-      {
-        "translationKey": "nav.posts",
-        "url": "/posts"
-      },
-      {
-        "translationKey": "nav.notes",
-        "url": "/notes"
-      }
+    { "name": "About", "url": "/about" },
+    { "name": "Posts", "url": "/posts" },
+    { "name": "Notes", "url": "/notes" }
     ]
   }
 }

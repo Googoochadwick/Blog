@@ -1,14 +1,12 @@
 import rss from "@astrojs/rss";
 import type { APIRoute } from "astro";
 import { getEntry } from "astro:content";
-import { getSlugFromId } from "@/i18n/utils";
+import { contentSlug } from "@/utils/slug";
 import { withBase } from "@/utils/base";
-import { postCategories, postsByLang } from "@/utils/posts";
+import { postCategories, posts } from "@/utils/posts";
 
 export const GET: APIRoute = async (context) => {
-  const lang = "en";
   const site = context.site?.toString() ?? "http://localhost:4321/";
-  const posts = postsByLang(lang);
   const config = await getEntry("config", "site");
   const brand = config?.data.brand;
 
@@ -20,7 +18,7 @@ export const GET: APIRoute = async (context) => {
       title: post.data.headline,
       description: post.data.excerpt ?? post.data.subHeadline,
       pubDate: post.data.publishDate,
-      link: withBase(`/${lang}/posts/${getSlugFromId(post.id)}/`),
+      link: withBase(`/posts/${contentSlug(post.id)}/`),
       categories: postCategories(post).filter(
         (category): category is string => typeof category === "string",
       ),

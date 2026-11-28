@@ -1,9 +1,6 @@
 ---
 import { getEntry } from "astro:content";
-import { defaultLang, languages, languageTags, type LanguageKey } from "@/i18n/ui";
-import { getLangFromUrl, getPathFromUrl, useTranslatedPath } from "@/i18n/utils";
 import { withBase } from "@/utils/base";
-import { hasTranslation } from "@/utils/translations";
 
 export type Props = {
   title: string;
@@ -36,17 +33,6 @@ const defaultSiteDescription = config?.data.brand.description ?? "A minimal Astr
 
 const resolvedSiteName = siteName || defaultSiteName;
 const resolvedSiteDescription = description || siteDescription || defaultSiteDescription;
-
-const lang = getLangFromUrl(Astro.url);
-const path = getPathFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
-
-// Only include languages where this specific page actually exists.
-const availableLocales = (Object.keys(languages) as LanguageKey[]).filter((locale) =>
-  hasTranslation(path, locale),
-);
-const hasAlternates = availableLocales.length > 1;
-const defaultLangAvailable = hasTranslation(path, defaultLang);
 
 const pageTitle = title === resolvedSiteName ? title : `${title} · ${resolvedSiteName}`;
 const pageDescription = resolvedSiteDescription;
@@ -95,35 +81,13 @@ const imageUrl = new URL(withBase(resolvedImage.src), siteUrl).toString();
   href={withBase("/rss.xml")}
 />
 
-<!-- Language Alternates -->
-{hasAlternates && defaultLangAvailable && (
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href={new URL(translatePath(path, defaultLang), siteUrl).toString()}
-  />
-)}
-{hasAlternates &&
-  availableLocales.map((locale) => (
-    <link
-      rel="alternate"
-      hreflang={languageTags[locale]}
-      href={new URL(translatePath(path, locale), siteUrl).toString()}
-    />
-  ))}
-
 <!-- OpenGraph -->
 <meta property="og:site_name" content={resolvedSiteName} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalUrl} />
-<meta property="og:locale" content={languageTags[lang]} />
-{availableLocales
-  .filter((l) => l !== lang)
-  .map((locale) => (
-    <meta property="og:locale:alternate" content={languageTags[locale]} />
-  ))}
+<meta property="og:locale" content="en_US" />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:alt" content={resolvedImage.alt} />
 <meta property="og:image:width" content={String(resolvedImage.width)} />

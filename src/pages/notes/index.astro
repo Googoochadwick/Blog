@@ -1,0 +1,19 @@
+---
+import NoteItem from '@/components/NoteItem.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { sortedNotes } from '@/utils/notes';
+import { withBase } from '@/utils/base';
+---
+
+<BaseLayout title="Notes" description="Quick notes and updates, newest first.">
+	<main class="px-4 pt-6 pb-12">
+		<h1 class="text-3xl tracking-tight uppercase">Notes</h1>
+		<p class="label mt-2">{sortedNotes.length} entries</p>
+		<hr class="mt-4" />
+		<ul class="mt-6 list-none space-y-2" role="list">
+			{sortedNotes.map((note) => <NoteItem note={note} />)}
+		</ul>
+		<hr class="mt-10" />
+		<p class="mt-3 font-mono text-xs"><a href={withBase('/about/')}>[ back ]</a></p>
+	</main>
+</BaseLayout>

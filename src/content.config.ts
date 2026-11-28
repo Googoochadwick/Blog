@@ -19,11 +19,9 @@ const postSchema = z.object({
   lastModifiedDate: z.date().optional(),
 });
 
-// Navigation labels are translated: `translationKey` looks up the label in
-// src/i18n/ui.ts, and `url` is a language-relative path (the language prefix
-// is added when rendering).
+// Navigation labels and URLs are rendered directly in the site layout.
 const navigationItemSchema = z.object({
-  translationKey: z.string(),
+  name: z.string(),
   url: z.string(),
   /** Hide this item below the desktop (`md`) breakpoint. */
   hideOnMobile: z.boolean().optional(),

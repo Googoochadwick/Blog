@@ -5,29 +5,25 @@ import AppFooter from '@/components/AppFooter.astro';
 import AppNavbar from '@/components/AppNavbar.astro';
 import AppLogo from '@/components/AppLogo.astro';
 import HeadSeo, { type Props as HeadSeoProps } from '@/components/HeadSeo.astro';
-import { languageTags } from '@/i18n/ui';
-import { getLangFromUrl, getPathFromUrl, useTranslatedPath, useTranslations } from '@/i18n/utils';
 import { buildNav } from '@/utils/nav';
+import { stripBase, withBase } from '@/utils/base';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props extends HeadSeoProps {}
 
-const lang = getLangFromUrl(Astro.url);
-const path = getPathFromUrl(Astro.url);
-const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
+const path = stripBase(Astro.url.pathname);
 
 const config = await getEntry('config', 'site');
 if (!config) throw new Error('Missing "site" entry in the config collection.');
 
 const { brand, navigation } = config.data;
-const nav = buildNav(navigation, t, translatePath);
-const homeUrl = translatePath('/about');
+const nav = buildNav(navigation, withBase);
+const homeUrl = withBase('/about');
 ---
 
 <!doctype html>
-<html lang={languageTags[lang]} data-theme="dark">
+<html lang="en" data-theme="dark">
 	<head>
 		<HeadSeo {...Astro.props} />
 		<slot name="head" />
@@ -52,12 +48,11 @@ const homeUrl = translatePath('/about');
 				class="mt-auto"
 				copyright={brand.copyright}
 				socials={brand.socials}
-				linksLabel={t('footer.links')}
+				linksLabel="connect:"
 			/>
 		</div>
 		<Analytics />
 		<SpeedInsights />
-		<script is:inline src="https://cdn.jsdelivr.net/gh/MarkBlah/lemmings@main/walker.min.js"></script>
 		<script>
 			import { startFaviconBlink } from '@/utils/favicon';
 

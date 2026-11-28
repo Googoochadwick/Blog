@@ -1,5 +1,5 @@
 ---
-import { getSlugFromId } from '@/i18n/utils';
+import { contentSlug } from '@/utils/slug';
 import { formatDate } from '@/utils/date';
 import { withBase } from '@/utils/base';
 
@@ -11,15 +11,12 @@ interface Props {
 			publishDate: Date;
 		};
 	};
-	/** Language prefix for the link, so posts live under `/{lang}/posts/`. */
-	lang?: string;
 }
-
-const { post, lang = 'en' } = Astro.props;
+const { post } = Astro.props;
 ---
 
 <li class="flex items-baseline gap-3 leading-snug">
-	<a class="min-w-0 truncate" href={withBase(`/${lang}/posts/${getSlugFromId(post.id)}/`)}>
+	<a class="min-w-0 truncate" href={withBase(`/posts/${contentSlug(post.id)}/`)}>
 		{post.data.headline}
 	</a>
 	<span class="flex-1 border-b border-dotted border-ink/25" aria-hidden="true" />
