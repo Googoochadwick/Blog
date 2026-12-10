@@ -1,86 +1,213 @@
 ---
-isDraft: true
-subHeadline: "My experience as the Lead Electrical & Simulations Engineer at Nodus Racing and everything that went into making the go-kart."
+isDraft: false
+subHeadline: "My experience as the Lead Electrical & Simulations Engineer at Nodus Racing"
 headline: "The Journey to P5"
 excerpt: "My experience as the Lead Electrical & Simulations Engineer at Nodus Racing"
 category:
   - Mechanical
   - OptimumLap
   - Electrical
-publishDate: 2026-09-26
+publishDate: 2026-12-12
 ---
+
+import ModelViewer from '../../../../components/ModelViewer.astro';
+import engineModel from './engine.glb?url';
 
 ![Nodus Racing poster](Racing.png)
 
+This year, I had the oppertunity to be the part of Nodus Racing Team,
+the motorsport team of my college. I was a Simulations Engineer in the beginning and then the Lead Electrical Engineer
+for the team as the project timeline progressed for the the ISIE Indian Karting Race.
+
+As a CSE student, this was an incredible oppertunity for me to work on something related to one of my interest, motorsports and learn
+new skills throughout the project life cycle, so let me guide you through all the tasks that I took up during this project.
 
 # The Beginning
 
-During my first year, we had Ganesh Chaturti celebrations that were being conducted in the 
-automobile lab, it was 8th of September 2024. During the poja, I noticed in the corner of my eye
-a vehicle, it was red and had a low ride height, I checked, and to my surprise, it was a Formula Supra race car. I 
-immediatly went up to it and checked it out. It was not too old, not too new, but golly! It was beautiful.
+I was assigned the role of Simulations Engineer for the team at the start of the project. I had one other colleague, Raghav Maheshwari,
+was responsible for material simulation of the go-kart using Ansys and also making the report as given in the ISIE Indian Karting Rulebook.
 
-![Supra](Supra.jpg)
+## Simulation
+My job was to simulate the racing dynamics of our go-kart so that the design team can plan the design of the go-kart based on the parameters 
+that are concluded as important in the coming 6 months.
 
-As a Computer Science student, I do have plenty of hobbies and interest that go beyond computer science, and one of my interest, is  _Motorsports_. 
+To do so, I used OptimumLap
 
-After the puja week and the college induction was over, I started talking to the faculties at the automobile lab, to find out if there is a racing club
-in this college. They directed me to Professor Danial, one of the mechanical professors in college.
+![Optimumlap](Optimumlap.png)
 
-## Uncertinity
+This software allowed me to define our vehicle parameters using its vehicle maker, and test it on the Buddhe International Circut track, The 
+same track on which we had our race, while the track in the software was the complete track config instead of the short config we got in the end, 
+the data that was obtained was still useful.
 
-It was October by now, and the chance of me getting in on a racing team in college were slim. It had been three years since the last team had participated in a racing
-event. The intake of mechanical students in 2024 was low, so low that many of the student were shifted to the electrical department. The club
-atleast required a good bunch of students from the mechanical department to have any chance of existing.
+As far as the engine data was concerned, We used the Yamaha R15 V2 engine for our go kart. The engine rpm data was obtained by me by a users Dyno posting on facebook.
+The other details of the engine were obtained from an engine datasheet that was available online, made by another racing organization similar to ISIE.
 
-When I had approached Prof. Danial, I was requested to create an excel consisting of all the racing events that take place across India, after I finished that task, there was silence.
+![Old Tractive](Tractive.png)
 
-This, along with the condition of the mechanical department, indicated that a racing club is not possible, and nor is it a future possibility. I had nothing but hope, hope that maybe, someone like-minded
-would get the same idea, and maybe, they would be able to do something about this.
-
-## The calling
-
-In January of 2026, a club recruitment form started circulating across campus. It was hidden amongst the sea of club recruitments and event registration forms
-that I didn't care about, then one of my friends told me that its a racing team recruitment form, they had opened their interview and recruitment. I signed up for it.
-
-# Inception 
-
-Remember that excel of events I had made in first year? Yeah apparently it didn't go in vain. Two people, Prince Parwar and Arjun, both mechanical students had approached Prof. Daniel regarding the creation of a racing club.
-The excel helped them decide the event they can take part in and create a proposal.
-
-## The Event
-
-![ISIE](ISIE.png)
-
-The Imperial Society of Innovative Engineers (ISIE) is an organization that conducts various events across India, 
-one of which is the Formula Student event.
-
-The event consists of 2 main categories and 2 sub categories:
-  - ISIE Indian Karting
-    - Combustion kart
-    - Electric kart
-  - ISIE Formula Student
-    - Combustion formula
-    - Electric formula
-
-Students from various colleges and universities design, build, and race their selected category cars. 
-
-The competition is judged on various parameters such as design, cost, performance etc.
-
-The team had selected ISIE Indian Karting: Combustion class Go-Kart.
-
-## The Team
-
-![Initial Team](Team.jpg)
-
-Once the interviews were over, we had a team of about 14-15 students, I was selected as the Vehicle Simulations and Analysis lead.
-The race was in October, and we had about 9 months to design, build and race the go-kart.
-
-Before the team could start, everyone needed to be made aware of the rules, the tools, and the vehicle.
+The tricky part was getting the final drive value, but as it is based on the number of teeth on the engine sprocket and the no of teeth on the rear wheel spocket, It was easily obtained. 
+(now that I think about it, I see why it wasn't mentioned in the datasheet). Also yeah... about the engine.
 
 
-## Training and Induction
+## Photogammetry
 
-![CockpitSupra](Cockpit.JPG)
-![Engine banging](EngineBang.png
-)
+Throughout the summer break, one issue was of importance during the design team discussion:
+
+> how will we design the engine housing.
+
+The problem with design the engine housing was that it had to be perfectly defined in CAD, as manufacturing cost of the chassie is anyways high and 
+the engine is a critical component of the go-kart. The main problem was that even though the engine had proper mounting points, the engine was geometrically to complex to just 
+>"Eyeball it". 
+There were also no CAD or normal 3D modals available online for the engine.
+
+To fix this problem, I took help of photogammetry to create the following model.
+
+<ModelViewer src={engineModel} alt="Photogrammetry scan of the Yamaha R15 V2 engine" />
+
+## Steps in making the model
+
+1. Lighting
+    - Ideally, it would be better to take pictures of the model outside under shade or during cloudy weather
+    but due to circumstances, it had to be taken indoors in the workshop.
+2. Pictures
+    - Once I picked up the engine, I made sure to keep it in a location from where I can click about 200 pictures of it and have consistent lighting
+    all around the subject, so I placed it on the table in the workshop that allowed me to orbit properly around the model.
+    - The Pictures were taking from varying hights, making sure that all the parts of the model are captured with high precission, especially the mounting points
+3. Model
+    - The processed model was then given in .obj format so Gaurav from the design team can easily create the mounting points for the engine.
+
+
+In the end the design team was able to model the mounting points for the engine using the photogammetry model.
+
+![Engine model in CAD](engcad.png)
+![Engine Housing in CAD](cadhousing.png)
+
+# Other experiments
+
+During the project, I also tried other techniques that can be implemented during the manufacturing phase of the vehicle,
+but due to time constraints and other factors, were not implemented or passed on from my end.
+
+here are two of them.
+
+## Topology Optimization
+
+![Topology Optimization](topo.png)
+
+I wished to use topology optimization using Z88 and FreeCAD, however, at the time,
+I was using linux (arch), and there were many issues that I faced during my endevor to apply this
+to the project. I later did switch to windows where I was able to make proper optimizations using Z88, but most of the manufacturing
+goals had already been fulfilled by then.
+
+## 3D printing
+
+![3D Printing](GridInfill.png)
+
+I tried to see where we could use 3D printing to help with the build, but quickly realized that to implement 
+3D printed parts, they have to be planned from a very early stage for proper implementation.
+
+# The last stretch 
+
+Later on through the project lifecycle, once the majority of the chassie was completed, 
+I was assigned the role of _Lead Electrical Engineer_ for the team.
+
+![Team in the workshop](workteam.png)
+> From left to right: Saurabh, Me (Bottom), Krish, Aniket(background) & Rishi(foreground)
+
+My responsibility for the most of the duration from then on was to make sure that all the electrical systems of the vehicle, especially the kill
+switches, were functional and operational.
+
+![working on killswitches](elecwork.png)
+> From top to bottom: Me and Gaurav
+
+Throughtout the project as an Electrical lead, I was able to learn a lot with the help of other members in the team.
+![Teamwork](working.gif)
+
+# The Final Stretch
+
+Now was the time for the pre inspections before the race and other tests that were necessary for
+racing in the endurance race.
+
+For the Pre-Inspections, we had to go to Galgotia University in Noida, where the ISIE team was conducting the pre-inspections for all the teams.
+![Enterance](Galent.png)
+
+Most of my work here was of electrical and presentation, here are the events that took place at Galgotia University that were necessary for the Endurance Race.
+
+![Meetup](convo.png)
+> All teams meeting up on Day 0, Our Go-kart team (left) talking to IIT go-kart team (right)
+
+![inspection 1](inspec.png)
+> Inspection 1 taking place
+
+![cost meet](cost.png)
+> Cost meeting with the ISIE team.
+
+![design meet](design.png)
+> Design meeting with the ISIE team.
+
+![breaktest](breaking.gif)
+> Break Test Round
+
+![inspection 2](inspec2.png)
+> Final Inspection
+
+# Race Day
+
+Now was the time for the endurance race.
+
+there were a total of 17 teams in our category.
+and we were starting P15
+
+The track was Buddh International Circuit with the following track layout.
+
+![Track Layout](track.png)
+> Buddh International Circuit Short Course 1 Track Layout.
+
+We had 10 laps to finish the race, with driver switch on the 5th lap
+
+Plus, the track was wet, so we had to wait for 2 hours for the track to dry and 1hr more for our category race to
+start.
+
+![Drivers and Team Captain](drivers.png)
+> Drivers and Team Captain checking the car one last time.
+
+Once the track was dry, the line up happened and the race started, enjoy the pics:
+
+![Pit line up](pitline.png)
+> Our car lined up in the pit
+
+![racing](turn.png)
+> Little bit of understear 
+
+![pitstop](pitstop.png)
+> Exiting the pitstop
+
+![racing](extendedturn.png)
+> Exiting a turn
+
+![racing](position.png)
+> Golden Hour
+
+
+And we couldnt believe what we pulled of We started at P15
+---
+# We Finished the Race at P5
+---
+
+It was an incredible journey through the multiple months that we all worked, day in and day out,
+to get the result we got, as a team who had revived the motorsport club of our college, it was incredible what we achieved, with the resources we had.
+
+It could not have been possible without every member of the team and the ones who lead us.
+
+![mentors](mentors.png)
+> Our mentors Mr. Santosh Rai Sir and Dr Gyanender Sir
+
+![team](team.png)
+> Team on stage
+
+![team with kart](Teamkart.png)
+> Team with Go-Kart
+
+# So what now?
+Whatever is there at the horizen I guess, who knows, maybe we take part in another race, maybe we dont, but I can assure you, none of use would forget this experience for 
+one reason or another.
+
+> Check others out over at https://nodus-racing.pages.dev/

@@ -1,0 +1,24 @@
+---
+interface Props {
+	src: string;
+	alt?: string;
+	height?: string;
+}
+
+const { src, alt = '3D Model', height = '450px' } = Astro.props;
+---
+
+<model-viewer
+	src={src}
+	alt={alt}
+	camera-controls
+	auto-rotate
+	exposure = "0.5"
+	loading = "lazy"
+	shadow-intensity="1"
+	style={`display: block; width: 100%; height: ${height};`}
+></model-viewer>
+
+<script>
+	import '@google/model-viewer';
+</script>
