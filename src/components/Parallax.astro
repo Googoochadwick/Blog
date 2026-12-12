@@ -1,0 +1,24 @@
+---
+interface Props {
+	src: string;
+	alt?: string;
+	class?: string;
+}
+
+const { src, alt = '', class: className } = Astro.props;
+---
+
+<img-auto-parallax
+	src={src}
+	alt={alt}
+	class={className}
+	loading="lazy"
+	focus-blur="0.4"
+	focus-blur-on="hover"
+	smoothing="300"
+	idle="sway"
+></img-auto-parallax>
+
+<script>
+	import 'img-auto-parallax/define';
+</script>
