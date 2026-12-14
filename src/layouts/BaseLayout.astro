@@ -1,7 +1,6 @@
 ---
 import '@/styles/global.css';
 import { getEntry } from 'astro:content';
-import AppFooter from '@/components/AppFooter.astro';
 import AppNavbar from '@/components/AppNavbar.astro';
 import AppLogo from '@/components/AppLogo.astro';
 import HeadSeo, { type Props as HeadSeoProps } from '@/components/HeadSeo.astro';
@@ -19,7 +18,7 @@ if (!config) throw new Error('Missing "site" entry in the config collection.');
 
 const { brand, navigation } = config.data;
 const nav = buildNav(navigation, withBase);
-const homeUrl = withBase('/about');
+const homeUrl = withBase('/');
 ---
 
 <!doctype html>
@@ -44,12 +43,6 @@ const homeUrl = withBase('/about');
 		</div>
 		<div class="mt-(--navbar-height) flex flex-1 flex-col">
 			<slot />
-			<AppFooter
-				class="mt-auto"
-				copyright={brand.copyright}
-				socials={brand.socials}
-				linksLabel="connect:"
-			/>
 		</div>
 		<Analytics />
 		<SpeedInsights />

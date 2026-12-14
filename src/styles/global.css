@@ -3,27 +3,29 @@
  * https://tailwindcss.com/docs/preflight#disabling-preflight
  */
 @layer theme, base, components, utilities;
+@import url("https://fonts.googleapis.com/css?family=Oswald:700|Roboto%20Mono:400");
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  --text: #f2f0eb;
+  --background: #161615;
+  --primary: #b2ada3;
+  --accent: #ff6b3d;
+}
 
 @theme {
   /*
    * A grotesque sans stack for body copy, and a monospace stack for the small
    * labels that give the layout its printed-technical feel.
    */
-  --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", system-ui, sans-serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "Roboto Mono", monospace;
+  --font-mono: "Roboto Mono", monospace;
 
-  /*
-   * Two-tone, high-contrast palette on warm paper, with a single vermilion
-   * accent reserved for the cursor, focus rings and link underlines.
-   */
-  --color-paper: #161615;
-  --color-ink: #f2f0eb;
-  --color-muted: #b2ada3;
-  --color-accent: #ff6b3d;
-  /* Hairline dividers: present, but quiet. */
+  --color-paper: var(--background);
+  --color-ink: var(--text);
+  --color-muted: var(--primary);
+  --color-accent: var(--accent);
   --color-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
 
   /* Height of the fixed top navbar and the space reserved below it. */
@@ -34,6 +36,7 @@
 
 html {
   color-scheme: dark;
+  font-size: 100%;
 }
 
 @keyframes blink {
@@ -70,8 +73,8 @@ html {
   body {
     margin: 0;
     min-height: 100vh;
-    /* The page column is a flex container so short pages can push the footer
-     * to the bottom of the viewport instead of trailing the content. */
+    font-family: "Roboto Mono", monospace;
+    font-weight: 400;
     display: flex;
     flex-direction: column;
   }
@@ -102,12 +105,44 @@ html {
   h2,
   h3,
   h4,
+  h5 {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
   h5,
   h6 {
-    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-size: 4.210rem;
+  }
+
+  h2 {
+    font-size: 3.158rem;
+  }
+
+  h3 {
+    font-size: 2.369rem;
+  }
+
+  h4 {
+    font-size: 1.777rem;
+  }
+
+  h5 {
+    font-size: 1.333rem;
+  }
+
+  small {
+    font-size: 0.750rem;
   }
 
   a {

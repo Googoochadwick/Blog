@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Astro v7.5.1"><title>The Journey to P5 · Dax</title><meta name="description" content="My experience as the Lead Electrical &amp; Simulations Engineer at Nodus Racing"><link rel="canonical" href="http://localhost:4321/posts/nodus-racing/"><!-- Theme Color --><meta name="theme-color" content="#161615"><!-- Favicons & Sitemap --><link id="site-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/favicon.svg"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Dax RSS" href="/rss.xml"><!-- OpenGraph --><meta property="og:site_name" content="Dax"><meta property="og:title" content="The Journey to P5 · Dax"><meta property="og:description" content="My experience as the Lead Electrical &amp; Simulations Engineer at Nodus Racing"><meta property="og:type" content="article"><meta property="og:url" content="http://localhost:4321/posts/nodus-racing/"><meta property="og:locale" content="en_US"><meta property="og:image" content="http://localhost:4321/og.jpg"><meta property="og:image:alt" content="Dax"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Journey to P5 · Dax"><meta name="twitter:description" content="My experience as the Lead Electrical &amp; Simulations Engineer at Nodus Racing"><meta name="twitter:image" content="http://localhost:4321/og.jpg"><meta name="twitter:image:alt" content="Dax"><link rel="stylesheet" href="/_astro/BaseLayout.oy2EAy3I.css"></head><body><div data-test="sidebar" class="fixed left-0 top-0 z-10 flex h-(--navbar-height) w-full items-center justify-between gap-4 border-b border-line bg-paper px-4"><header id="top" data-test="navbar" class="flex min-w-0 items-center gap-4"><a class="hidden items-baseline gap-1.5 text-2xl leading-none font-bold tracking-tight sm:inline-flex" href="/">Dax<span data-test="logo-cursor" class="inline-block h-[0.72em] w-[0.5em] shrink-0 animate-blink bg-accent" aria-hidden="true"></span></a><nav class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tracking-widest uppercase"><a class="transition-colors hover:text-accent" href="/">Home</a><a class="transition-colors hover:text-accent tui-active text-accent" aria-current="page" aria-label="Posts" href="/posts">Posts</a><a class="transition-colors hover:text-accent" href="/notes">Notes</a></nav></header></div><div class="mt-(--navbar-height) flex flex-1 flex-col"><main class="px-4 pt-6 pb-12"><article class="mx-auto w-full max-w-3xl"><header class="text-center"><p class="label">2026-12-12 · Mechanical, OptimumLap, Electrical</p><h1 class="mt-2 text-3xl tracking-tight md:text-4xl">The Journey to P5</h1><p class="mt-3 text-lg text-muted">My experience as the Lead Electrical &amp; Simulations Engineer at Nodus Racing</p></header><div class="prose mx-auto mt-8"><p><img src="/_astro/Racing.CYwmcR7x_Z1xIcwD.webp" alt="Nodus Racing poster" loading="lazy" decoding="async" width="1920" height="1080"></p>
+<p>This year, I had the opportunity to be the part of <a href="https://nodus-racing.pages.dev/"><strong>Nodus Racing Team</strong></a>,
+the motorsport team of my college. I was a <strong>Simulations Engineer</strong> in the beginning and then the <strong>Lead Electrical Engineer</strong>
+for the team as the project timeline progressed for the the <strong>ISIE Indian Karting Race</strong>.</p>
+<p>Let’s get into what I did there</p>
+<h1 id="the-beginning">The Beginning</h1>
+<p>I was assigned the role of <strong>Simulations Engineer</strong> for the team at the start of the project.</p>
+<h2 id="simulation">Simulation</h2>
+<p>My job was to simulate the racing dynamics of our go-kart so that the rest of the team can plan and outline the tasks and objectives
+for the go-kart.</p>
+<p>To do so, I used <strong>OptimumLap</strong>:</p>
+<h2 id="optimumlap">OptimumLap</h2>
+<p><img src="/_astro/Optimumlap.CEhKmy9G_2cGmuG.webp" alt="Optimumlap" loading="lazy" decoding="async" width="1080" height="1080"></p>
+<p>This software allowed me to define our vehicle parameters using its vehicle maker, and test it on the <u>Buddh International Circuit</u>, The
+same track on which we had our race.</p>
+<p>the engine we used in our go kart was the <strong>Yamaha R15 V2</strong> engine. I collected the engine rpm data using a users own bikes Dyno data posted on Facebook.
+The other details of the engine were obtained from an engine datasheet that was available online.</p>
+<p><img src="/_astro/Tractive.DZKRltXO_ZsV0Io.webp" alt="Old Tractive" loading="lazy" decoding="async" width="960" height="540"></p>
+<p>On the topic of engines….</p>
+<h2 id="photogrammetry">Photogrammetry</h2>
+<p>Throughout the summer break, one issue was of utmost importance during the design team discussion:</p>
+<blockquote>
+<p>how will we design the engine housing.</p>
+</blockquote>
+<p>The problem with design the engine housing was that it had to be perfectly defined in CAD, as manufacturing the cost of the chassis is anyways high
+and once the chassis is manufactured, then making modifications to it would be extremely difficult, especially for a critical component like the engine housing.</p>
+<p>There were also no CAD or normal 3D modals available online for the engine.
+To fix this problem, I took help of <strong>photogrammetry</strong> to create the following model.</p>
+<model-viewer src="/_astro/engine.D8x-21uK.glb" alt="Photogrammetry scan of the Yamaha R15 V2 engine" camera-controls="true" auto-rotate="true" ar="true" ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" exposure="0.5" loading="lazy" shadow-intensity="1" style="display: block; width: 100%; height: 450px;"></model-viewer><script type="module" src="/_astro/ModelViewer.astro_astro_type_script_index_0_lang.BzFak_Yn.js"></script>
+<h2 id="steps-involved-in-making-the-model">Steps involved in making the model</h2>
+<ol>
+<li>Lighting
+<ul>
+<li>Taken indoors in the workshop while having the model uniformly lit.</li>
+</ul>
+</li>
+<li>Pictures
+<ul>
+<li>Around 200 pictures were taken from varying heights in order.</li>
+</ul>
+</li>
+<li><strong>Model</strong>
+<ul>
+<li>The processed model was then given in <code>.obj</code> format to the design team so they can easily create the mounting points for the engine.</li>
+</ul>
+</li>
+</ol>
+<p>In the end the design team was able to model the mounting points for the engine using the photogrammetry model.</p>
+<p><img src="/_astro/engcad.Df-0T2YX_1fGtKK.webp" alt="Engine model in CAD" loading="lazy" decoding="async" width="1600" height="1035">
+<img src="/_astro/cadhousing.DosTd51w_blsu9.webp" alt="Engine Housing in CAD" loading="lazy" decoding="async" width="1600" height="956"></p>
+<h1 id="other-experiments">Other experiments</h1>
+<p>During the project, I also tried other techniques that can be implemented during the manufacturing phase of the vehicle,
+but due to time constraints and other factors, were not implemented or passed on from my end.</p>
+<p>here are two of them.</p>
+<h2 id="topology-optimization">Topology Optimization</h2>
+<p><img src="/_astro/topo.CcxoCoEh_Z1ywB3e.webp" alt="Topology Optimization" loading="lazy" decoding="async" width="1000" height="750"></p>
+<p>I wished to use <strong>topology optimization</strong> using Z88 and FreeCAD, however, due to time constrains and other, more immediate priorities in the
+project itself, I couldn’t implement it.</p>
+<h2 id="3d-printing">3D printing</h2>
+<p><img src="/_astro/GridInfill.BxWFWu4m_ZNLDck.webp" alt="3D Printing" loading="lazy" decoding="async" width="1043" height="556"></p>
+<p>I tried to see where we could use <strong>3D printing</strong> to help with the build, but quickly realized that to implement
+3D printed parts, they have to be planned early on for proper implementation during manufacturing.</p>
+<h1 id="finishing-touches">Finishing Touches</h1>
+<p>Later on through the project lifecycle, once the majority of the chassis was completed,
+I was assigned the role of <strong>Lead Electrical Engineer</strong> for the team.</p>
+<img-auto-parallax src="/nodus-racing/workteam.png" alt="Team in the workshop" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax><script type="module" src="/_astro/Parallax.astro_astro_type_script_index_0_lang.CZ6G3y34.js"></script>
+<blockquote>
+<p>From left to right: Saurabh, Me (Squatting), Krish, Aniket(Background) &amp; Rishi(Foreground)</p>
+</blockquote>
+<p>My responsibility for the most of the duration from then on was to make sure that all the electrical systems of the vehicle, especially the <u>kill
+switches</u>, were functional and operational.</p>
+<p>In total I worked on wiring:</p>
+<ol>
+<li>Kill Switches</li>
+<li>Break Lights</li>
+<li>Ignition Switch</li>
+<li>Break Over Paddle Switch</li>
+</ol>
+<img-auto-parallax src="/nodus-racing/elecwork.png" alt="working on killswitches" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>From top to bottom: Me and Gaurav</p>
+</blockquote>
+<p><img src="/_astro/working.G7RheUNn_14wt26.webp" alt="Teamwork" loading="lazy" decoding="async" width="640" height="360"></p>
+<blockquote>
+<p>Teamwork</p>
+</blockquote>
+<h1 id="the-final-stretch">The Final Stretch</h1>
+<p>Once the manufacturing and final touches were done, it was time for the pre inspections and other tests for
+qualifying for to take part in the endurance race on Buddh International Circuit.</p>
+<p>For the <strong>Pre-Inspections</strong>, we had to go to Galgotia University in Noida, where the ISIE team was conducting the pre-inspections for all the teams.</p>
+<img-auto-parallax src="/nodus-racing/Galent.png" alt="Entrance" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<p>Most of my work here was of electrical and presentation, here are the events that took place at Galgotia University that were necessary for the Endurance Race.</p>
+<img-auto-parallax src="/nodus-racing/Convo.png" alt="Meetup" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>All teams meeting up on Day 0, Our Go-kart team (left) talking to IIT go-kart team (right)</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/inspec.png" alt="inspection 1" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Inspection 1 taking place</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/Cost.png" alt="cost meet" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Cost meeting with the ISIE team.</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/design.png" alt="design meet" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Design meeting with the ISIE team.</p>
+</blockquote>
+<p><img src="/_astro/breaking.AV132Cyt_Z98jls.webp" alt="breaktest" loading="lazy" decoding="async" width="654" height="368"></p>
+<blockquote>
+<p>Break Test Round</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/inspec2.png" alt="inspection 2" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Final Inspection</p>
+</blockquote>
+<p>After qualifying all the rounds we continued on for <strong>race day</strong>.</p>
+<h1 id="race-day">Race Day</h1>
+<p>For race day, we arrived at Buddh International Circuit.</p>
+<p>there were a total of <strong>17 teams</strong> in our category.
+and we were starting <strong>P15</strong> based on the overall score we gained during the tests</p>
+<p><img src="/_astro/track.BA4cFcqa_Z29ww2O.webp" alt="Track Layout" loading="lazy" decoding="async" width="1875" height="1110"></p>
+<blockquote>
+<p>Buddh International Circuit Short Course 1 Track Layout.</p>
+</blockquote>
+<p>We had <strong>10 laps</strong> to finish the race, with the drivers switching in the pit on the <strong>5th lap</strong>.</p>
+<p>Plus, the track was wet, so we had to wait for <strong>2 hours</strong> for the track to dry and <strong>1hr</strong> more for our category race to
+start.</p>
+<img-auto-parallax src="/nodus-racing/drivers.png" alt="Drivers and Team Captain" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Drivers and Team Captain checking the car one last time.</p>
+</blockquote>
+<p>Once the track was dry, the line up happened.</p>
+<p>and the race started. enjoy the pics:</p>
+<img-auto-parallax src="/nodus-racing/pitline.png" alt="Pit line up" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Our car lined up in the pit</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/turn.png" alt="racing" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Little bit of understeer</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/pitstop.png" alt="pitstop" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Exiting the pitstop</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/extendedturn.png" alt="racing" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Exiting a turn</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/position.png" alt="racing" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Golden Hour</p>
+</blockquote>
+<p>And in the end:</p>
+<hr/>
+<blockquote>
+<blockquote>
+<h1 id="we-finished-the-race-at-p5">We Finished the Race at <mark>P5</mark></h1>
+</blockquote>
+</blockquote>
+<hr/>
+<p>It was an incredible journey through the multiple months that we all worked, day in and day out,
+to get the result we got, as a team who had revived the motorsport club of our college, it was incredible what we achieved, with the resources we had.</p>
+<p>It could not have been possible without <strong>every member of the team</strong> and the ones who lead us.</p>
+<img-auto-parallax src="/nodus-racing/mentors.png" alt="mentors" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Our mentors Mr. Santosh Rai Sir and Dr Gyanender Sir</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/team.png" alt="team" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Team on stage</p>
+</blockquote>
+<img-auto-parallax src="/nodus-racing/Teamkart.png" alt="team with kart" focus-blur="0.4" focus-blur-on="hover" smoothing="300" idle="sway"></img-auto-parallax>
+<blockquote>
+<p>Team with Go-Kart</p>
+</blockquote>
+<h1 id="so-what-now">So what now?</h1>
+<p>Whatever is there at the horizon I guess, who knows, maybe we take part in another race, maybe we don’t, but I can assure you, none of use would forget this experience for
+one reason or another.</p>
+<blockquote>
+<blockquote>
+<p>Check others out over at <a href="https://nodus-racing.pages.dev/">nodus racing</a></p>
+</blockquote>
+</blockquote></div></article><section class="mx-auto w-full max-w-3xl px-4 pb-8"><div class="giscus"></div><script src="https://giscus.app/client.js" data-repo="Googoochadwick/Blog" data-repo-id="R_kgDOVgiF-Q" data-category="Announcements" data-category-id="DIC_kwDOVgiF-c4DKPat" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="en" crossorigin="anonymous" async></script></section></main></div><vercel-analytics data-props="{}" data-params="{&quot;slug&quot;:&quot;nodus-racing&quot;}" data-pathname="/posts/nodus-racing/"></vercel-analytics><script type="module">var e=()=>{window.va||(window.va=function(...e){window.vaq||(window.vaq=[]),window.vaq.push(e)})},t=`@vercel/analytics`,n=`2.0.1`;function r(){return typeof window<`u`}function i(){return`production`}function a(e=`auto`){e===`auto`?window.vam=i():window.vam=e}function o(){return(r()?window.vam:i())||`production`}function s(){return o()===`development`}function c(e,t){if(!e||!t)return e;let n=e;try{let e=Object.entries(t);for(let[t,r]of e)if(!Array.isArray(r)){let e=l(r);e.test(n)&&(n=n.replace(e,`/[${t}]`))}for(let[t,r]of e)if(Array.isArray(r)){let e=l(r.join(`/`));e.test(n)&&(n=n.replace(e,`/[...${t}]`))}return n}catch{return e}}function l(e){return RegExp(`/${u(e)}(?=[/?#]|$)`)}function u(e){return e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)}function d(e){return e.scriptSrc?p(e.scriptSrc):s()?`https://va.vercel-scripts.com/v1/script.debug.js`:e.basePath?p(`${e.basePath}/insights/script.js`):`/_vercel/insights/script.js`}function f(e,r){let i=e;if(r)try{i={...JSON.parse(r)?.analytics,...e}}catch{}a(i.mode);let o={sdkn:t+(i.framework?`/${i.framework}`:``),sdkv:n};return i.disableAutoTrack&&(o.disableAutoTrack=`1`),i.viewEndpoint&&(o.viewEndpoint=p(i.viewEndpoint)),i.eventEndpoint&&(o.eventEndpoint=p(i.eventEndpoint)),i.sessionEndpoint&&(o.sessionEndpoint=p(i.sessionEndpoint)),s()&&i.debug===!1&&(o.debug=`false`),i.dsn&&(o.dsn=i.dsn),i.endpoint?o.endpoint=i.endpoint:i.basePath&&(o.endpoint=p(`${i.basePath}/insights`)),{beforeSend:i.beforeSend,src:d(i),dataset:o}}function p(e){return e.startsWith(`http://`)||e.startsWith(`https://`)||e.startsWith(`/`)?e:`/${e}`}function m(t={debug:!0},n){var i;if(!r())return;let{beforeSend:a,src:o,dataset:c}=f(t,n);if(e(),a&&((i=window.va)==null||i.call(window,`beforeSend`,a)),document.head.querySelector(`script[src*="${o}"]`))return;let l=document.createElement(`script`);l.src=o;for(let[e,t]of Object.entries(c))l.dataset[e]=t;l.defer=!0,l.onerror=()=>{let e=s()?`Please check if any ad blockers are enabled and try again.`:`Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information.`;console.log(`[Vercel Web Analytics] Failed to load script from ${o}. ${e}`)},document.head.appendChild(l)}function h({route:e,path:t}){var n;(n=window.va)==null||n.call(window,`pageview`,{route:e,path:t})}function g(){try{return}catch{}}function _(){try{return}catch{}}customElements.define(`vercel-analytics`,class extends HTMLElement{constructor(){super();try{let e=JSON.parse(this.dataset.props??`{}`),t=JSON.parse(this.dataset.params??`{}`);m({...e,disableAutoTrack:!0,framework:`astro`,basePath:g(),beforeSend:window.webAnalyticsBeforeSend},_());let n=this.dataset.pathname;h({route:c(n??``,t),path:n})}catch(e){throw Error(`Failed to parse WebAnalytics properties: ${e}`)}}});</script><vercel-speed-insights data-props="{}" data-params="{&quot;slug&quot;:&quot;nodus-racing&quot;}" data-pathname="/posts/nodus-racing/"></vercel-speed-insights><script type="module">var e=()=>{window.si||(window.si=function(...e){window.siq=window.siq||[],window.siq.push(e)})},t=`@vercel/speed-insights`,n=`2.1.1`;function r(){return typeof window<`u`}function i(){return`production`}function a(){return i()===`development`}function o(e,t){if(!e||!t)return e;let n=e;try{let e=Object.entries(t);for(let[t,r]of e)if(!Array.isArray(r)){let e=s(r);e.test(n)&&(n=n.replace(e,`/[${t}]`))}for(let[t,r]of e)if(Array.isArray(r)){let e=s(r.join(`/`));e.test(n)&&(n=n.replace(e,`/[...${t}]`))}return n}catch{return e}}function s(e){return RegExp(`/${c(e)}(?=[/?#]|$)`)}function c(e){return e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)}function l(e){return e.scriptSrc?d(e.scriptSrc):a()?`https://va.vercel-scripts.com/v1/speed-insights/script.debug.js`:e.dsn?`https://va.vercel-scripts.com/v1/speed-insights/script.js`:e.basePath?d(`${e.basePath}/speed-insights/script.js`):`/_vercel/speed-insights/script.js`}function u(e,r){let i=e;if(r)try{i={...JSON.parse(r)?.speedInsights,...e}}catch{}let o={sdkn:t+(i.framework?`/${i.framework}`:``),sdkv:n};return i.sampleRate&&(o.sampleRate=i.sampleRate.toString()),i.route&&(o.route=i.route),typeof i.softNavs==`boolean`&&(o.softNavs=String(i.softNavs)),a()&&i.debug===!1&&(o.debug=`false`),i.dsn&&(o.dsn=i.dsn),i.endpoint?o.endpoint=d(i.endpoint):i.basePath&&(o.endpoint=d(`${i.basePath}/speed-insights/vitals`)),{src:l(i),beforeSend:i.beforeSend,dataset:o}}function d(e){return e.startsWith(`http://`)||e.startsWith(`https://`)||e.startsWith(`/`)?e:`/${e}`}function f(t={},n){var i;if(!r()||t.route===null)return null;e();let{beforeSend:a,src:o,dataset:s}=u(t,n);if(document.head.querySelector(`script[src*="${o}"]`))return null;a&&((i=window.si)==null||i.call(window,`beforeSend`,a));let c=document.createElement(`script`);c.src=o,c.defer=!0;for(let[e,t]of Object.entries(s))c.dataset[e]=t;return c.onerror=()=>{console.log(`[Vercel Speed Insights] Failed to load script from ${o}. Please check if any content blockers are enabled and try again.`)},document.head.appendChild(c),{setRoute:e=>{c.dataset.route=e??void 0}}}function p(){try{return}catch{}}function m(){try{return}catch{return}}customElements.define(`vercel-speed-insights`,class extends HTMLElement{constructor(){super();try{let e=JSON.parse(this.dataset.props??`{}`),t=JSON.parse(this.dataset.params??`{}`);f({route:o(this.dataset.pathname??``,t),...e,framework:`astro`,basePath:p(),beforeSend:window.speedInsightsBeforeSend},m())}catch(e){throw Error(`Failed to parse SpeedInsights properties: ${e}`)}}});</script><script type="module">(()=>{let e=document.querySelector(`#site-favicon`);if(!e)return;let t=!0;window.setInterval(()=>{t=!t;let n=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 48"><rect x="8" y="7" width="16" height="34" fill="${getComputedStyle(document.documentElement).getPropertyValue(`--color-accent`).trim()}" opacity="${+!!t}"/></svg>`;e.href=`data:image/svg+xml,${encodeURIComponent(n)}`},550)})();</script></body></html>

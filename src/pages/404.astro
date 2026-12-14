@@ -7,7 +7,7 @@ const config = await getEntry('config', 'site');
 if (!config) throw new Error('Missing "site" entry in the config collection.');
 
 const { brand } = config.data;
-const homeUrl = withBase('/about/');
+const homeUrl = withBase('/');
 const postsUrl = withBase('/posts/');
 ---
 
