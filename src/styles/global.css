@@ -26,10 +26,7 @@
   /* Hairline dividers: present, but quiet. */
   --color-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
 
-  /* Width of the fixed side navbar on large screens, and the space reserved beside it. */
-  --navbar-width: 7rem;
-
-  /* Height of the fixed top navbar on small screens, and the space reserved below it. */
+  /* Height of the fixed top navbar and the space reserved below it. */
   --navbar-height: 3.5rem;
 
   --animate-blink: blink 1.1s steps(1, end) infinite;

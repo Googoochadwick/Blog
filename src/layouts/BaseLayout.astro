@@ -31,18 +31,18 @@ const homeUrl = withBase('/about');
 	<body>
 		<div
 			data-test="sidebar"
-			class="fixed left-0 top-0 z-10 flex h-(--navbar-height) w-full items-center justify-between gap-4 border-b border-line bg-paper px-4 md:h-full md:w-(--navbar-width) md:flex-col md:items-start md:justify-start md:border-b-0 md:px-4 md:py-5"
+			class="fixed left-0 top-0 z-10 flex h-(--navbar-height) w-full items-center justify-between gap-4 border-b border-line bg-paper px-4"
 		>
 			<header
 				id="top"
 				data-test="navbar"
-				class="flex min-w-0 items-center gap-4 md:w-full md:flex-col md:items-start"
+				class="flex min-w-0 items-center gap-4"
 			>
 				<AppLogo name={brand.name} href={homeUrl} />
 				<AppNavbar navigation={nav} path={path} />
 			</header>
 		</div>
-		<div class="mt-(--navbar-height) flex flex-1 flex-col md:mt-0 md:ml-(--navbar-width)">
+		<div class="mt-(--navbar-height) flex flex-1 flex-col">
 			<slot />
 			<AppFooter
 				class="mt-auto"
