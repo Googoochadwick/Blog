@@ -12,6 +12,7 @@ const { src, alt = '', class: className } = Astro.props;
 	src={src}
 	alt={alt}
 	class={className}
+	disabled
 	focus-blur="0.4"
 	focus-blur-on="hover"
 	smoothing="300"
@@ -20,4 +21,14 @@ const { src, alt = '', class: className } = Astro.props;
 
 <script>
 	import 'img-auto-parallax/define';
+
+	const desktopQuery = window.matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)');
+	const updateParallaxAvailability = () => {
+		document.querySelectorAll('img-auto-parallax').forEach((image) => {
+			image.toggleAttribute('disabled', !desktopQuery.matches);
+		});
+	};
+
+	updateParallaxAvailability();
+	desktopQuery.addEventListener('change', updateParallaxAvailability);
 </script>

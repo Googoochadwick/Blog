@@ -1,4 +1,4 @@
-import{n as e,t}from"./Parallax.astro_astro_type_script_index_0_lang.CZ6G3y34.js";var n=`
+import{O as e,g as t}from"./viewport-Ce7eQIJM.DGGRgd6w.js";var n=`
 attribute vec2 position;
 void main() {
   gl_Position = vec4(position, 0.0, 1.0);
