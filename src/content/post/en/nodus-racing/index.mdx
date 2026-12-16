@@ -17,19 +17,18 @@ import Parallax from '../../../../components/Parallax.astro';
 
 ![Nodus Racing poster](Racing.png)
 
-This year, I had the opportunity to be the part of [**Nodus Racing Team**](https://nodus-racing.pages.dev/),
-the motorsport team of my college. I was a **Simulations Engineer** in the beginning and then the **Lead Electrical Engineer**
-for the team as the project timeline progressed for the the **ISIE Indian Karting Race**.
+This year, I had the opportunity to be part of the [**Nodus Racing Team**](https://nodus-racing.pages.dev/),
+the motorsport team at my college. I began as a **Simulations Engineer**, then became the **Lead Electrical Engineer**
+as the project progressed toward the **ISIE Indian Karting Race**.
 
-Let's get into what I did there
+Let's get into what I did there.
 
 # The Beginning
 
 I was assigned the role of **Simulations Engineer** for the team at the start of the project.
 
 ## Simulation
-My job was to simulate the racing dynamics of our go-kart so that the rest of the team can plan and outline the tasks and objectives
-for the go-kart.
+My job was to simulate the racing dynamics of our go-kart so that the rest of the team could plan its tasks and objectives.
 
 To do so, I used **OptimumLap**:
 
@@ -37,101 +36,98 @@ To do so, I used **OptimumLap**:
 
 ![Optimumlap](Optimumlap.png)
 
-This software allowed me to define our vehicle parameters using its vehicle maker, and test it on the <u>Buddh International Circuit</u>, The
-same track on which we had our race.
+This software allowed me to define our vehicle parameters using its vehicle maker and test the kart on the <u>Buddh International Circuit</u>, the
+same track where we raced.
 
-the engine we used in our go kart was the **Yamaha R15 V2** engine. I collected the engine rpm data using a users own bikes Dyno data posted on Facebook.
-The other details of the engine were obtained from an engine datasheet that was available online.
+The engine we used in our go-kart was the **Yamaha R15 V2**. I collected engine RPM data from dyno results for a Yamaha R15 V2 that a user had posted on Facebook.
+The other engine details came from an engine data sheet available online.
 
 ![Old Tractive](Tractive.png)
 
-On the topic of engines....
+On the topic of engines:
 
 ## Photogrammetry
 
-Throughout the summer break, one issue was of utmost importance during the design team discussion:
+Throughout the summer break, one issue was of utmost importance during the design team's discussions:
 
-> how will we design the engine housing.
+> How will we design the engine housing?
 
-The problem with design the engine housing was that it had to be perfectly defined in CAD, as manufacturing the cost of the chassis is anyways high
-and once the chassis is manufactured, then making modifications to it would be extremely difficult, especially for a critical component like the engine housing.
+The engine housing had to be defined precisely in CAD because chassis manufacturing is already expensive,
+and once the chassis was manufactured, making modifications would be extremely difficult, especially for a critical component like the engine housing.
 
-There were also no CAD or normal 3D modals available online for the engine.
-To fix this problem, I took help of **photogrammetry** to create the following model.
+There were also no CAD models or standard 3D models available online for the engine.
+To solve this problem, I used **photogrammetry** to create the following model.
 
 <ModelViewer src={engineModel} alt="Photogrammetry scan of the Yamaha R15 V2 engine" />
 
 ## Steps involved in making the model
 
 1. Lighting
-    - Taken indoors in the workshop while having the model uniformly lit.
+    - Photographs were taken indoors in the workshop, with the engine uniformly lit.
 2. Pictures
-    - Around 200 pictures were taken from varying heights in order.
+    - Around 200 pictures were taken from varying heights and angles.
 3. **Model**
-    - The processed model was then given in `.obj` format to the design team so they can easily create the mounting points for the engine.
+    - The processed model was then provided in `.obj` format to the design team so they could easily create mounting points for the engine.
 
-In the end the design team was able to model the mounting points for the engine using the photogrammetry model.
+In the end, the design team was able to model the mounting points for the engine using the photogrammetry model.
 
 ![Engine model in CAD](engcad.png)
 ![Engine Housing in CAD](cadhousing.png)
 
 # Other experiments
 
-During the project, I also tried other techniques that can be implemented during the manufacturing phase of the vehicle,
-but due to time constraints and other factors, were not implemented or passed on from my end.
+During the project, I also explored other techniques that could be implemented during vehicle manufacturing,
+but time constraints and other factors meant they were not pursued further.
 
-here are two of them.
+Here are two of them.
 
 ## Topology Optimization
 
 ![Topology Optimization](topo.png)
 
-I wished to use **topology optimization** using Z88 and FreeCAD, however, due to time constrains and other, more immediate priorities in the
-project itself, I couldn't implement it.
+I wanted to use **topology optimization** with Z88 and FreeCAD, but time constraints and other more immediate project priorities prevented me from implementing it.
 
 ## 3D printing
 
 ![3D Printing](GridInfill.png)
 
-I tried to see where we could use **3D printing** to help with the build, but quickly realized that to implement
-3D printed parts, they have to be planned early on for proper implementation during manufacturing.
+I explored opportunities to use **3D printing** to assist the build, but quickly realized that 3D-printed parts must be planned early to be integrated properly during manufacturing.
 
 # Finishing Touches 
 
-Later on through the project lifecycle, once the majority of the chassis was completed, 
+Later in the project lifecycle, after most of the chassis was complete,
 I was assigned the role of **Lead Electrical Engineer** for the team.
 
 <Parallax src="/nodus-racing/workteam.png" alt="Team in the workshop" />
-> From left to right: Saurabh, Me (Squatting), Krish, Aniket(Background) & Rishi(Foreground)
+> From left to right: Saurabh, me (squatting), Krish, Aniket (background), and Rishi (foreground)
 
-My responsibility for the most of the duration from then on was to make sure that all the electrical systems of the vehicle, especially the <u>kill
+For most of the remaining project, my responsibility was to ensure that all of the vehicle's electrical systems, especially the <u>kill
 switches</u>, were functional and operational.
 
-In total I worked on wiring:
+In total, I worked on wiring:
 
 1. Kill Switches
-2. Break Lights 
+2. Brake Lights
 3. Ignition Switch
-4. Break Over Paddle Switch
+4. Brake-Over-Travel Switch
 
 <Parallax src="/nodus-racing/elecwork.png" alt="working on killswitches" />
-> From top to bottom: Me and Gaurav
+> From top to bottom: me and Gaurav
 
 ![Teamwork](working.gif)
 > Teamwork
 
 # The Final Stretch
 
-Once the manufacturing and final touches were done, it was time for the pre inspections and other tests for
-qualifying for to take part in the endurance race on Buddh International Circuit.
+Once manufacturing and the final touches were complete, it was time for the pre-inspections and tests required to qualify for the endurance race at the Buddh International Circuit.
 
-For the **Pre-Inspections**, we had to go to Galgotia University in Noida, where the ISIE team was conducting the pre-inspections for all the teams.
+For the **pre-inspections**, we went to Galgotias University in Noida, where the ISIE team conducted inspections for all participating teams.
 <Parallax src="/nodus-racing/Galent.png" alt="Entrance" />
 
-Most of my work here was of electrical and presentation, here are the events that took place at Galgotia University that were necessary for the Endurance Race.
+Most of my work here involved electrical systems and presentations. Below are the events that took place at Galgotias University and were required for the endurance race.
 
 <Parallax src="/nodus-racing/Convo.png" alt="Meetup" />
-> All teams meeting up on Day 0, Our Go-kart team (left) talking to IIT go-kart team (right)
+> All teams meeting on Day 0; our go-kart team (left) talking to the IIT go-kart team (right)
 
 <Parallax src="/nodus-racing/inspec.png" alt="inspection 1" />
 > Inspection 1 taking place
@@ -143,72 +139,70 @@ Most of my work here was of electrical and presentation, here are the events tha
 > Design meeting with the ISIE team.
 
 ![breaktest](breaking.gif)
-> Break Test Round
+> Brake Test Round
 
 <Parallax src="/nodus-racing/inspec2.png" alt="inspection 2" />
 > Final Inspection
 
-After qualifying all the rounds we continued on for **race day**.
+After qualifying through all the rounds, we prepared for **race day**.
 
 # Race Day
 
 For race day, we arrived at Buddh International Circuit.
 
-there were a total of **17 teams** in our category.
-and we were starting **P15** based on the overall score we gained during the tests
+There were a total of **17 teams** in our category,
+and we started in **P15** based on the overall score we earned during the tests.
 
 ![Track Layout](track.png)
-> Buddh International Circuit Short Course 1 Track Layout.
+> Buddh International Circuit Short Course 1 track layout
 
-We had **10 laps** to finish the race, with the drivers switching in the pit on the **5th lap**.
+We had **10 laps** to complete the race, with the drivers switching in the pits on the **5th lap**.
 
-Plus, the track was wet, so we had to wait for **2 hours** for the track to dry and **1hr** more for our category race to
-start.
+In addition, the track was wet, so we waited for **2 hours** for it to dry and another **hour** before our category's race started.
 
 <Parallax src="/nodus-racing/drivers.png" alt="Drivers and Team Captain" />
-> Drivers and Team Captain checking the car one last time.
+> The drivers and team captain check the car one last time.
 
-Once the track was dry, the line up happened.
-
-and the race started. enjoy the pics:
+Once the track was dry, the line-up took place,
+and the race began. Enjoy the pictures:
 
 <Parallax src="/nodus-racing/pitline.png" alt="Pit line up" />
-> Our car lined up in the pit
+> Our car lined up in the pits
 
 <Parallax src="/nodus-racing/turn.png" alt="racing" />
-> Little bit of understeer 
+> A little understeer
 
 <Parallax src="/nodus-racing/pitstop.png" alt="pitstop" />
-> Exiting the pitstop
+> Exiting the pit stop
 
 <Parallax src="/nodus-racing/extendedturn.png" alt="racing" />
 > Exiting a turn
 
 <Parallax src="/nodus-racing/position.png" alt="racing" />
-> Golden Hour
+> Golden hour
 
 And in the end:
 
 ---
->> # We Finished the Race at <mark>P5</mark>
+>> # We Finished <mark>P5</mark>
 ---
 
-It was an incredible journey through the multiple months that we all worked, day in and day out,
-to get the result we got, as a team who had revived the motorsport club of our college, it was incredible what we achieved, with the resources we had.
+It was an incredible journey through the many months that we worked day in and day out
+to achieve our result. As a team that had revived our college's motorsport club, what we accomplished with the resources available to us was remarkable.
 
-It could not have been possible without **every member of the team** and the ones who lead us.
+It would not have been possible without **every member of the team** and those who led us.
 
 <Parallax src="/nodus-racing/mentors.png" alt="mentors" />
-> Our mentors Mr. Santosh Rai Sir and Dr Gyanender Sir
+> Our mentors, Mr. Santosh Rai and Dr. Gyanender
 
 <Parallax src="/nodus-racing/team.png" alt="team" />
 > Team on stage
 
 <Parallax src="/nodus-racing/Teamkart.png" alt="team with kart" />
-> Team with Go-Kart
+> Team with go-kart
 
-# So what now?
-Whatever is there at the horizon I guess, who knows, maybe we take part in another race, maybe we don't, but I can assure you, none of use would forget this experience for 
-one reason or another.
+# So, what now?
+Whatever lies on the horizon, I do not know. We may take part in another race, or we may not, but I can assure you that none of us will forget this experience
+for one reason or another.
 
->> Check others out over at [nodus racing](https://nodus-racing.pages.dev/)
+>> Check out the rest of the team at [Nodus Racing](https://nodus-racing.pages.dev/)

@@ -33,7 +33,7 @@ const resumeUrl = 'https://rx.cv/googoochadwick';
 		</header>
 
 		<div class="mt-10 grid gap-10 sm:grid-cols-2">
-			<section aria-labelledby="latest-posts">
+			<section class="min-w-0" aria-labelledby="latest-posts">
 				<div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
 					<h2 id="latest-posts" class="text-xl">Latest posts</h2>
 					<a class="label text-muted hover:text-ink" href={withBase('/posts/')}>All posts ↗</a>
@@ -43,7 +43,7 @@ const resumeUrl = 'https://rx.cv/googoochadwick';
 				</ul>
 			</section>
 
-			<section aria-labelledby="latest-notes">
+			<section class="min-w-0" aria-labelledby="latest-notes">
 				<div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
 					<h2 id="latest-notes" class="text-xl">Latest notes</h2>
 					<a class="label text-muted hover:text-ink" href={withBase('/notes/')}>All notes ↗</a>
